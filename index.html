@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zuks Off Road — Trail Proven Since 2004</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: #e0e0e0;
+            background: #0d0d0d;
+            /* Pinup logo as fixed site-wide background */
+            background-image: url('zor-bg.png');
+            background-attachment: fixed;
+            background-position: center center;
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+        /* Dark overlay on everything so text is readable over the background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.82);
+            z-index: 0;
+            pointer-events: none;
+        }
+        /* Everything needs to sit above the overlay */
+        nav, .hero, .vehicles, .products, .categories, .about-strip, .support, footer {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ANIMATIONS */
+        @keyframes logoSlideIn {
+            0% { opacity: 0; transform: translateY(-30px) scale(0.8); }
+            60% { opacity: 1; transform: translateY(5px) scale(1.02); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes logoGlow {
+            0%, 100% { filter: drop-shadow(0 0 8px rgba(0, 210, 180, 0.3)); }
+            50% { filter: drop-shadow(0 0 25px rgba(0, 210, 180, 0.7)) drop-shadow(0 0 50px rgba(0, 210, 180, 0.3)); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 15px rgba(0, 210, 180, 0.2); }
+            50% { box-shadow: 0 0 30px rgba(0, 210, 180, 0.5); }
+        }
+
+        /* NAV */
+        nav {
+            background: rgba(17, 17, 17, 0.95);
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #1f1f1f;
+            backdrop-filter: blur(10px);
+        }
+        .nav-logo {
+            height: 55px;
+            animation: logoSlideIn 1s ease-out;
+            transition: transform 0.3s ease;
+        }
+        .nav-logo:hover { transform: scale(1.05); }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+        }
+        nav ul li a {
+            color: #888;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: color 0.3s;
+        }
+        nav ul li a:hover { color: #00d2b4; }
+
+        /* HERO */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            padding: 4rem 2rem;
+            /* Let the fixed background show through here with less darkening */
+            background: transparent;
+        }
+        .hero-logo {
+            width: 500px;
+            max-width: 90vw;
+            display: block;
+            margin: 0 auto 2rem;
+            animation: logoSlideIn 1.2s ease-out, logoGlow 3s ease-in-out infinite;
+        }
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 300;
+            margin-bottom: 1rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+        .hero h1 span { color: #00d2b4; font-weight: 700; }
+        .hero p {
+            font-size: 1.15rem;
+            color: #999;
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 2rem;
+            animation: fadeInUp 1s ease-out 0.7s both;
+        }
+        .stat { text-align: center; }
+        .stat .num { font-size: 2rem; font-weight: 900; color: #00d2b4; }
+        .stat .label { font-size: 0.75rem; color: #555; text-transform: uppercase; letter-spacing: 2px; }
+        .cta-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #00d2b4, #00a896);
+            color: #0a0a0a;
+            padding: 1rem 3rem;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-radius: 4px;
+            transition: all 0.3s;
+            animation: fadeInUp 1s ease-out 0.6s both, pulseGlow 2s ease-in-out infinite 2s;
+        }
+        .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0, 210, 180, 0.3); }
+
+        /* VEHICLE SELECTOR */
+        .vehicles {
+            padding: 5rem 2rem;
+            text-align: center;
+            background: rgba(17, 17, 17, 0.92);
+            backdrop-filter: blur(5px);
+        }
+        .section-title {
+            font-size: 1.6rem;
+            font-weight: 300;
+            margin-bottom: 0.5rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+        .section-title span { color: #00d2b4; font-weight: 700; }
+        .section-sub {
+            color: #555;
+            margin-bottom: 2.5rem;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+        .vehicle-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .vehicle-card {
+            background: rgba(26, 26, 26, 0.9);
+            border: 1px solid #252525;
+            border-radius: 8px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .vehicle-card:hover {
+            border-color: #00d2b4;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 210, 180, 0.1);
+            background: rgba(31, 31, 31, 0.95);
+        }
+        .vehicle-card .icon { font-size: 2.5rem; margin-bottom: 1rem; filter: grayscale(0.3); }
+        .vehicle-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.3rem; color: #e0e0e0; }
+        .vehicle-card p { color: #666; font-size: 0.8rem; }
+
+        /* PRODUCTS */
+        .products {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+        .product-card {
+            border: 1px solid #1f1f1f;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s;
+            background: rgba(20, 20, 20, 0.92);
+            backdrop-filter: blur(5px);
+        }
+        .product-card:hover {
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            transform: translateY(-3px);
+            border-color: #333;
+        }
+        .product-img {
+            background: linear-gradient(135deg, #1a1a1a, #222);
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #444;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+        .product-info { padding: 1.2rem; }
+        .product-info .cat {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #00d2b4;
+            font-weight: 700;
+        }
+        .product-info h3 { font-size: 1rem; margin: 0.5rem 0; color: #e0e0e0; }
+        .product-info .price { font-size: 1.2rem; font-weight: 800; color: #00d2b4; }
+        .product-info .desc { font-size: 0.8rem; color: #666; margin: 0.5rem 0; line-height: 1.5; }
+        .add-cart {
+            display: block;
+            width: 100%;
+            background: #1f1f1f;
+            color: #888;
+            border: none;
+            padding: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+        }
+        .add-cart:hover { background: #00d2b4; color: #0a0a0a; }
+
+        /* CATEGORIES */
+        .categories {
+            padding: 5rem 2rem;
+            background: rgba(10, 10, 10, 0.92);
+            backdrop-filter: blur(5px);
+        }
+        .cat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .cat-card {
+            background: rgba(20, 20, 20, 0.9);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid #1f1f1f;
+        }
+        .cat-card:hover {
+            background: rgba(26, 26, 26, 0.95);
+            border-color: #00d2b4;
+            transform: translateY(-3px);
+        }
+        .cat-card .icon { font-size: 2rem; margin-bottom: 0.8rem; }
+        .cat-card h3 { font-size: 0.85rem; font-weight: 600; color: #e0e0e0; }
+        .cat-card p { font-size: 0.75rem; color: #555; margin-top: 0.3rem; }
+
+        /* ABOUT STRIP */
+        .about-strip {
+            padding: 5rem 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .about-strip h2 { font-size: 1.6rem; margin-bottom: 1rem; font-weight: 300; letter-spacing: 2px; text-transform: uppercase; }
+        .about-strip h2 span { color: #00d2b4; font-weight: 700; }
+        .about-strip p { color: #666; line-height: 1.8; margin-bottom: 1rem; font-size: 0.95rem; }
+        .about-strip .highlight {
+            background: rgba(17, 17, 17, 0.9);
+            border-left: 3px solid #00d2b4;
+            padding: 1.2rem 1.5rem;
+            text-align: left;
+            margin: 2rem 0;
+            font-size: 0.9rem;
+            color: #aaa;
+            border-radius: 0 8px 8px 0;
+        }
+        .about-strip .highlight strong { color: #00d2b4; }
+
+        /* SUPPORT BANNER */
+        .support {
+            background: linear-gradient(135deg, #00d2b4, #00a896);
+            color: #0a0a0a;
+            padding: 3.5rem 2rem;
+            text-align: center;
+        }
+        .support h2 { font-size: 1.3rem; font-weight: 800; margin-bottom: 0.5rem; letter-spacing: 2px; text-transform: uppercase; }
+        .support p { font-size: 0.95rem; margin-bottom: 1rem; opacity: 0.8; }
+        .support .phone { font-size: 2.2rem; font-weight: 900; letter-spacing: 2px; }
+
+        /* FOOTER */
+        footer {
+            background: rgba(8, 8, 8, 0.95);
+            color: #444;
+            padding: 2.5rem;
+            text-align: center;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+        }
+        footer a { color: #00d2b4; text-decoration: none; transition: color 0.2s; }
+        footer a:hover { color: #00e8c8; }
+        .footer-logo {
+            width: 150px;
+            margin-bottom: 1rem;
+            opacity: 0.6;
+            transition: opacity 0.3s;
+        }
+        .footer-logo:hover { opacity: 1; }
+
+        /* MOBILE */
+        @media (max-width: 768px) {
+            nav ul { display: none; }
+            .hero { min-height: 80vh; padding: 3rem 1.5rem; }
+            .hero h1 { font-size: 1.6rem; letter-spacing: 2px; }
+            .hero-logo { width: 320px; }
+            .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+            .stat .num { font-size: 1.5rem; }
+            .vehicle-grid { grid-template-columns: repeat(2, 1fr); }
+            .product-grid { grid-template-columns: 1fr; }
+            .cat-grid { grid-template-columns: repeat(2, 1fr); }
+            .support .phone { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+    <a href="#">
+        <img src="zor-logo.png" alt="Zuks Off Road" class="nav-logo">
+    </a>
+    <ul>
+        <li><a href="#">Samurai</a></li>
+        <li><a href="#">Sidekick</a></li>
+        <li><a href="#">Tracker</a></li>
+        <li><a href="#">Toyota</a></li>
+        <li><a href="#">Shop All</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+    <img src="zor-logo.png" alt="Zuks Off Road — Trail Proven Since 2004" class="hero-logo">
+    <h1>Not Just Rated. <span>Trail Proven.</span></h1>
+    <p>Fabricating aftermarket parts for Suzuki Samurai, Sidekick, Tracker & Toyota 4x4s since 2004. Built in Arizona. Tested on the trail.</p>
+    <a href="#" class="cta-btn">Shop Parts</a>
+    <div class="hero-stats">
+        <div class="stat">
+            <div class="num">21+</div>
+            <div class="label">Years in Business</div>
+        </div>
+        <div class="stat">
+            <div class="num">10K+</div>
+            <div class="label">Customers Worldwide</div>
+        </div>
+        <div class="stat">
+            <div class="num">40+</div>
+            <div class="label">Bumper Configs</div>
+        </div>
+        <div class="stat">
+            <div class="num">24/7</div>
+            <div class="label">Tech Support</div>
+        </div>
+    </div>
+</div>
+
+<!-- SHOP BY VEHICLE -->
+<div class="vehicles">
+    <h2 class="section-title">Shop By <span>Vehicle</span></h2>
+    <p class="section-sub">Select your rig to see parts built specifically for it</p>
+    <div class="vehicle-grid">
+        <div class="vehicle-card">
+            <div class="icon">&#127795;</div>
+            <h3>Samurai / Jimny</h3>
+            <p>Turbo kits, bumpers, suspension, gearing & more</p>
+        </div>
+        <div class="vehicle-card">
+            <div class="icon">&#9968;</div>
+            <h3>Sidekick / Vitara</h3>
+            <p>Bumpers, lift kits, drivetrain components</p>
+        </div>
+        <div class="vehicle-card">
+            <div class="icon">&#127956;</div>
+            <h3>GEO Tracker</h3>
+            <p>Suspension, armor, performance parts</p>
+        </div>
+        <div class="vehicle-card">
+            <div class="icon">&#128507;</div>
+            <h3>Toyota 4x4</h3>
+            <p>Select Toyota platform parts</p>
+        </div>
+    </div>
+</div>
+
+<!-- FEATURED PRODUCTS -->
+<div class="products">
+    <h2 class="section-title" style="text-align:center;">Featured <span>Products</span></h2>
+    <p class="section-sub" style="text-align:center;">Hand-built in Camp Verde, Arizona</p>
+    <div class="product-grid">
+        <div class="product-card">
+            <div class="product-img">[Turbo Kit Photo]</div>
+            <div class="product-info">
+                <span class="cat">Performance</span>
+                <h3>MY-SIDE Turbo Kit — 1.3L Samurai</h3>
+                <p class="desc">Bolt-on K03 turbo kit with CV blow-through carb, custom Fuelab regulator. ~100hp from your 1.3L.</p>
+                <p class="price">$1,200</p>
+            </div>
+            <button class="add-cart">View Details</button>
+        </div>
+        <div class="product-card">
+            <div class="product-img">[Bumper Photo]</div>
+            <div class="product-info">
+                <span class="cat">Armor</span>
+                <h3>Dominator Front Bumper — Samurai</h3>
+                <p class="desc">Heavy duty trail armor. Safari bar, light tabs, winch-ready. 40+ configurations available.</p>
+                <p class="price">$450</p>
+            </div>
+            <button class="add-cart">View Details</button>
+        </div>
+        <div class="product-card">
+            <div class="product-img">[Suspension Photo]</div>
+            <div class="product-info">
+                <span class="cat">Suspension</span>
+                <h3>ZOR Lift Kit — 2" Samurai</h3>
+                <p class="desc">Complete lift kit with heavy-duty springs, shocks, and hardware. Trail-tested geometry.</p>
+                <p class="price">$395</p>
+            </div>
+            <button class="add-cart">View Details</button>
+        </div>
+        <div class="product-card">
+            <div class="product-img">[U-Bolt Photo]</div>
+            <div class="product-info">
+                <span class="cat">Drivetrain</span>
+                <h3>Heavy Duty U-Bolt Kit</h3>
+                <p class="desc">Grade 8 U-bolts for Samurai axle. Won't stretch or snap on the trail.</p>
+                <p class="price">$45</p>
+            </div>
+            <button class="add-cart">View Details</button>
+        </div>
+    </div>
+</div>
+
+<!-- CATEGORIES -->
+<div class="categories">
+    <h2 class="section-title" style="text-align:center; margin-bottom:2rem;">Shop By <span>Category</span></h2>
+    <div class="cat-grid">
+        <div class="cat-card">
+            <div class="icon">&#128296;</div>
+            <h3>Turbo Kits</h3>
+            <p>Bolt-on power</p>
+        </div>
+        <div class="cat-card">
+            <div class="icon">&#128737;</div>
+            <h3>Bumpers</h3>
+            <p>40+ configs</p>
+        </div>
+        <div class="cat-card">
+            <div class="icon">&#9881;</div>
+            <h3>Suspension</h3>
+            <p>Lifts & shocks</p>
+        </div>
+        <div class="cat-card">
+            <div class="icon">&#128736;</div>
+            <h3>Drivetrain</h3>
+            <p>Gears & yokes</p>
+        </div>
+        <div class="cat-card">
+            <div class="icon">&#9978;</div>
+            <h3>Fuel Systems</h3>
+            <p>CV carbs & more</p>
+        </div>
+        <div class="cat-card">
+            <div class="icon">&#128187;</div>
+            <h3>Exterior</h3>
+            <p>Armor & body</p>
+        </div>
+    </div>
+</div>
+
+<!-- ABOUT -->
+<div class="about-strip">
+    <h2>Built by Myron. <span>Proven on the Trail.</span></h2>
+    <p>For over 21 years, Zuks Off Road has been fabricating aftermarket parts for Suzuki and Toyota 4x4 enthusiasts worldwide. Every part is designed, welded, and tested right here in Camp Verde, Arizona.</p>
+    <div class="highlight">
+        <strong>FREE 24/7 Tech Support</strong> — Call, email, or text anytime. Myron and the ZOR crew will help you get your rig dialed in. Not just a parts seller — a partner on the trail.
+    </div>
+    <p>We don't just rate our parts. We run them. Every bumper, every turbo kit, every suspension component gets tested on Arizona trails before it ships to your door.</p>
+</div>
+
+<!-- SUPPORT BANNER -->
+<div class="support">
+    <h2>Need Help? We're Here 24/7.</h2>
+    <p>Free technical support on most Suzuki & Toyota vehicles</p>
+    <div class="phone">(928) 567-3061</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <img src="zor-logo.png" alt="Zuks Off Road" class="footer-logo">
+    <p>&copy; 2026 Zuks Off Road — Camp Verde, AZ 86322 &nbsp;|&nbsp; <a href="#">Shipping Info</a> &nbsp;|&nbsp; <a href="#">Contact</a> &nbsp;|&nbsp; <a href="#">YouTube</a></p>
+    <p style="margin-top:0.5rem; color: #333;">Not just rated — Trail Proven since 2004.</p>
+</footer>
+
+</body>
+</html>
